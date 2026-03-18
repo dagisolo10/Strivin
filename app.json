@@ -30,7 +30,7 @@
             [
                 "expo-splash-screen",
                 {
-                    "image": "./assets/res/manifest-icon-512.png",
+                    "image": "./assets/res/manifest-icon-512.maskable.png",
                     "imageWidth": 200,
                     "resizeMode": "contain",
                     "backgroundColor": "#0f172a",
