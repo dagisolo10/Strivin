@@ -1,0 +1,56 @@
+{
+    "expo": {
+        "name": "Strivin",
+        "slug": "Strivin",
+        "version": "1.0.0",
+        "orientation": "portrait",
+        "userInterfaceStyle": "automatic",
+        "icon": "./assets/res/apple-icon-180.png",
+        "scheme": "strivin",
+        "ios": {
+            "supportsTablet": true,
+            "bundleIdentifier": "com.dagmawi.strivin",
+            "icon": "./assets/res/apple-icon-180.png"
+        },
+        "android": {
+            "package": "com.dagmawi.strivin",
+            "adaptiveIcon": {
+                "foregroundImage": "./assets/res/manifest-icon-512.maskable.png",
+                "backgroundColor": "#0f172a",
+                "monochromeImage": "./assets/res/manifest-icon-512.maskable.png"
+            },
+            "predictiveBackGestureEnabled": true
+        },
+        "web": {
+            "output": "static",
+            "favicon": "./assets/res/manifest-icon-192.maskable.png"
+        },
+        "plugins": [
+            "expo-router",
+            [
+                "expo-splash-screen",
+                {
+                    "image": "./assets/res/manifest-icon-512.png",
+                    "imageWidth": 200,
+                    "resizeMode": "contain",
+                    "backgroundColor": "#0f172a",
+                    "dark": {
+                        "backgroundColor": "#020617"
+                    }
+                }
+            ],
+            "expo-sqlite"
+        ],
+        "experiments": {
+            "typedRoutes": true,
+            "reactCompiler": true
+        },
+        "extra": {
+            "router": {},
+            "eas": {
+                "projectId": "150a1426-52b2-40aa-aba8-5cfd1d8a456d"
+            }
+        },
+        "owner": "dagisolo"
+    }
+}
