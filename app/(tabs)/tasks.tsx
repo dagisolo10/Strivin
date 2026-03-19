@@ -6,6 +6,7 @@ import useTask from "@/context/context";
 import TaskModal from "@/components/modal";
 import { Colors } from "@/constants/colors";
 import { useSQLiteContext } from "expo-sqlite";
+import Svg, { Circle } from "react-native-svg";
 import { markTaskAsCompleted } from "@/db/actions";
 import { Text } from "@/components/ui/themed-text";
 import { View } from "@/components/ui/themed-view";
@@ -29,8 +30,13 @@ export default function Home() {
 
     const { data: user } = useLiveQuery(drizzleDB.query.user.findFirst());
 
-    const rotation = `${lifetimeConsistency * 360}deg`;
     const flashColor = lifetimeConsistency === 100 ? "#EAB308" : "white";
+
+    const size = 90;
+    const strokeWidth = 6;
+    const radius = (size - strokeWidth) / 2;
+    const circumference = radius * 2 * Math.PI;
+    const strokeDashoffset = circumference - (lifetimeConsistency / 100) * circumference;
 
     const { data: logs } = useLiveQuery(drizzleDB.query.taskLog.findMany({ where: (log, { eq }) => eq(log.date, todayStr) }));
 
@@ -39,6 +45,7 @@ export default function Home() {
             await markTaskAsCompleted(drizzleDB, id);
             await refreshDashboard();
             await refreshProfile();
+            await refreshTask();
         } catch (e) {
             console.error("Error in completing task", e);
             ToastAndroid.show("Error completing task", ToastAndroid.SHORT);
@@ -63,7 +70,7 @@ export default function Home() {
 
     return (
         <SafeAreaView className="flex-1">
-            <ScrollView className="flex-1 px-6" showsVerticalScrollIndicator={false} key={tasks.length}>
+            <ScrollView className="flex-1 px-6 pb-36" showsVerticalScrollIndicator={false} key={tasks.length}>
                 <View className="mb-8 mt-8 flex-row items-end justify-between">
                     <View>
                         <Text type="title" className="tracking-tighter">
@@ -91,26 +98,31 @@ export default function Home() {
                             </Text>
                         </View>
 
-                        <View className="h-24 w-24 items-center justify-center rounded-full border-[6px] border-slate-800">
-                            <Animated.View
-                                style={{
-                                    position: "absolute",
-                                    width: 96,
-                                    height: 96,
-                                    borderRadius: 48,
-                                    borderWidth: 6,
-                                    borderColor: color.primary,
-                                    borderBottomColor: (lifetimeConsistency || 0) > 25 ? color.primary : "transparent",
-                                    borderLeftColor: (lifetimeConsistency || 0) > 50 ? color.primary : "transparent",
-                                    borderTopColor: (lifetimeConsistency || 0) > 75 ? color.primary : "transparent",
-                                    transform: [{ rotate: rotation }],
-                                }}
-                            />
+                        <View className="items-center justify-center">
+                            <View className="h-24 w-24 items-center justify-center">
+                                <Svg width={size} height={size} style={{ position: "absolute", transform: [{ rotate: "-90deg" }] }}>
+                                    <Circle cx={size / 2} cy={size / 2} r={radius} stroke="#1e293b" strokeWidth={strokeWidth} fill="transparent" />
+                                    <Circle
+                                        cx={size / 2}
+                                        cy={size / 2}
+                                        r={radius}
+                                        stroke={lifetimeConsistency === 100 ? "#15d532" : color.primary}
+                                        strokeWidth={strokeWidth}
+                                        fill="transparent"
+                                        strokeDasharray={circumference}
+                                        strokeDashoffset={strokeDashoffset}
+                                        strokeLinecap="round"
+                                    />
+                                </Svg>
 
-                            <View className="items-center justify-center">
-                                <Ionicons name="flash" size={28} color={flashColor} />
-                                <Text style={{ fontSize: 12, fontWeight: "bold", color: color.mutedForeground }}>{lifetimeConsistency.toFixed(0)}%</Text>
+                                <View className="items-center justify-center">
+                                    <Ionicons name="flash" size={28} color={flashColor} />
+                                    <Text style={{ fontSize: 12, fontWeight: "bold", color: color.mutedForeground }}>{lifetimeConsistency.toFixed(0)}%</Text>
+                                </View>
                             </View>
+                            <Text style={{ fontSize: 14, color: color.mutedForeground }} className="mt-2 font-bold tracking-tighter">
+                                Lifetime Consistency
+                            </Text>
                         </View>
                     </View>
                 </Animated.View>
@@ -199,6 +211,7 @@ export default function Home() {
                     )}
                 </View>
             </ScrollView>
+
             <View className="absolute bottom-6 right-6 bg-transparent">
                 <TaskModal />
             </View>

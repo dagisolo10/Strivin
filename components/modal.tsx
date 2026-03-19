@@ -51,7 +51,7 @@ export default function TaskModal() {
 
     return (
         <GestureHandlerRootView className="flex-1">
-            <View className="flex-1 items-center justify-center">
+            <View className="flex-1 items-center justify-center bg-transparent">
                 <View className="bg-transparent">
                     <Pressable onPress={() => setVisible(true)} className="size-16 items-center justify-center rounded-full bg-blue-600">
                         <Ionicons name="add" size={32} color="white" />

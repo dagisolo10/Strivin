@@ -170,7 +170,7 @@ interface Row {
 
 function MilestoneRow({ isUnlocked, label, days, description, icon, index, color }: Row) {
     return (
-        <Animated.View entering={FadeInRight.delay(index * 100)} style={{ borderColor: color.border, opacity: isUnlocked ? 100 : 10 }} className={cn(isUnlocked ? "bg-blue-500/30" : "", "flex-row items-center overflow-hidden rounded-3xl border p-4")}>
+        <Animated.View entering={FadeInRight.delay(index * 100)} style={{ borderColor: color.border, opacity: isUnlocked ? 100 : 10 }} className={cn(isUnlocked ? "bg-blue-500/20" : "", "flex-row items-center overflow-hidden rounded-3xl border p-4")}>
             <View className="size-12 items-center justify-center rounded-2xl bg-blue-500/20">
                 <Ionicons name={icon} size={24} color={isUnlocked ? "white" : "#64748b"} />
             </View>
@@ -180,11 +180,11 @@ function MilestoneRow({ isUnlocked, label, days, description, icon, index, color
                 <Text className={cn(isUnlocked ? "" : "text-gray-500")}>{description}</Text>
             </View>
 
-            <Text className={cn(isUnlocked ? "text-slate-300" : "text-gray-500")}>{days} Days</Text>
+            <Text className={cn(isUnlocked ? "text-white" : "text-gray-500")}>{days} Days</Text>
 
             {isUnlocked && (
                 <View className="absolute -right-2 -top-2 rotate-12 bg-transparent transition-transform">
-                    <Ionicons name="trophy" size={100} />
+                    <Ionicons name="trophy" size={100} color="rgb(59 130 246 / 0.4)" />
                 </View>
             )}
         </Animated.View>
